@@ -1665,7 +1665,7 @@
             {
                 id: 1,
                 title: "Java Handwritten Notes",
-                url: "https://drive.google.com/file/d/1bXrB53lnMVQSSsFieDXH7TrXsndXM1V2/preview?usp=drive_link", 
+                url: "https://drive.google.com/file/d/1bXrB53lnMVQSSsFieDXH7TrXsndXM1V2/preview?usp=drive_link",
                 color: "bg-blue-500"
             },
             {
@@ -1697,8 +1697,11 @@
         // 2. NOTES TAB COMPONENT
         function NotesTab() {
             const [activeNote, setActiveNote] = useState(null);
-
+            
             if (activeNote) {
+                // Check if the URL is a folder
+                const isFolder = activeNote.url.includes("drive/folders");
+
                 return (
                     <div className="animate-in fade-in duration-300 h-[80vh] flex flex-col">
                         <button
@@ -1707,12 +1710,37 @@
                         >
                             <i data-lucide="arrow-left" className="w-4 h-4"></i> Back to Notes
                         </button>
-                        <div className="flex-grow bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-lg">
-                            <iframe
-                                src={activeNote.url}
-                                className="w-full h-full"
-                                title={activeNote.title}
-                            ></iframe>
+
+                        <div className="flex-grow bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-lg relative flex flex-col">
+                            {isFolder ? (
+                                // Render a nice button for Folders
+                                <div className="flex-grow flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-900">
+                                    <div className="bg-indigo-100 dark:bg-indigo-900/30 p-6 rounded-full mb-6">
+                                        <i data-lucide="folder-open" className="w-16 h-16 text-indigo-600 dark:text-indigo-400"></i>
+                                    </div>
+                                    <h3 className="text-2xl font-bold text-slate-800 dark:text-white mb-3">
+                                        Google Drive Folder
+                                    </h3>
+                                    <p className="text-slate-500 dark:text-slate-400 mb-8 max-w-md">
+                                        Google Drive folders cannot be embedded directly due to security restrictions. Please open the folder in a new tab to view the files.
+                                    </p>
+                                    <a
+                                        href={activeNote.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-indigo-500/30 transition-all active:scale-95 flex items-center gap-2"
+                                    >
+                                        Open Folder <i data-lucide="external-link" className="w-5 h-5"></i>
+                                    </a>
+                                </div>
+                            ) : (
+                                // Render Iframe for individual Files
+                                <iframe
+                                    src={activeNote.url}
+                                    className="w-full h-full"
+                                    title={activeNote.title}
+                                ></iframe>
+                            )}
                         </div>
                     </div>
                 );
