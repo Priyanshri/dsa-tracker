@@ -1,5 +1,0 @@
-- [ ] Initialize git repository in dsa-tracker folder
-- [ ] Add remote origin https://github.com/Priyanshri/dsa-tracker.git
-- [ ] Add all files to staging
-- [ ] Commit the changes with message "Initial commit"
-- [ ] Push to remote repository
